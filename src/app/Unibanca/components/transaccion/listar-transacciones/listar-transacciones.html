@@ -1,0 +1,94 @@
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden  flex flex-col border border-gray-200">
+
+        <div class="bg-blue-700 px-6 py-5 text-white relative">
+
+
+            <h2 class="text-xs font-bold uppercase tracking-widest text-blue-300 mb-3">
+                Movimientos
+            </h2>
+
+            <div class="flex flex-wrap items-baseline gap-x-8 gap-y-2 text-sm">
+
+                <div>
+                    <span class="text-blue-200">Cliente:</span>
+                    <span class="font-semibold ml-1">{{ clienteNombre() }}</span>
+                </div>
+
+                <div>
+                    <span class="text-blue-200">Nro cuenta:</span>
+                    <span class="font-mono ml-1">{{ numerocCuenta() }}</span>
+                </div>
+
+                <div class="flex items-baseline">
+                    <span class="text-blue-200">Saldo:</span>
+                    <span class="text-2xl font-black text-emerald-400 ml-2">
+                        {{ saldo() }}
+                    </span>
+                </div>
+
+            </div>
+
+            <button (click)="OnCerrar.emit()"
+                class="absolute top-4 right-4 text-blue-300 hover:text-white transition-colors">
+                <span class="text-lg">✕</span>
+            </button>
+        </div>
+
+
+        <div class="p-6 overflow-y-auto flex-1 bg-white">
+            @if (cargando()) {
+            <div class="flex flex-col items-center justify-center py-12">
+                <div class="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p class="text-blue-600 font-medium">Consultando UniBanca...</p>
+            </div>
+            } @else {
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-gray-50 border-b border-gray-200">
+                        <tr>
+                            <th class="px-6 py-3 text-[10px] font-bold uppercase text-gray-400 tracking-wider">ID</th>
+                            <th class="px-6 py-3 text-[10px] font-bold uppercase text-gray-400 tracking-wider">Operación
+                            </th>
+                            <th class="px-6 py-3 text-[10px] font-bold uppercase text-gray-400 tracking-wider">Fecha
+                            </th>
+                            <th
+                                class="px-6 py-3 text-[10px] font-bold uppercase text-gray-400 tracking-wider text-right">
+                                Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        @for (tx of listatransacciones(); track tx.id) {
+                        <tr class="hover:bg-blue-50/30 transition-colors">
+                            <td class="px-6 py-4 text-xs font-mono text-gray-400">#{{ tx.id }}</td>
+                            <td class="px-6 py-4">
+                                <span
+                                    [class]="tx.tipoOperacion === 'DEPOSITO' ? 'text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-[11px] font-bold border border-emerald-100' : 'text-rose-700 bg-rose-50 px-2 py-0.5 rounded text-[11px] font-bold border border-rose-100'">
+                                    {{ tx.tipoOperacion }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-xs text-gray-600">{{ tx.fecha }}</td>
+                            <td
+                                [class]="tx.tipoOperacion === 'DEPOSITO' ? 'px-6 py-4 text-sm font-bold text-right text-emerald-600' : 'px-6 py-4 text-sm font-bold text-right text-rose-600'">
+                                {{ tx.tipoOperacion === 'DEPOSITO' ? '+' : '-' }}{{ tx.monto }}
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="4" class="px-6 py-12 text-center text-gray-400 text-sm italic">Sin movimientos
+                                recientes.</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+        </div>
+
+
+
+
+    </div>
+
+
+</div>

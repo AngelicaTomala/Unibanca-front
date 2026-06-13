@@ -1,0 +1,43 @@
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50">
+
+    <div class="bg-white rounded-2xl showdow-xl w-full max-w-md overflow-hidden">
+
+        <!-- cabecera -->
+        <div class="bg-blue-600 p-4 text-white flex justify-between">
+            <h3>Detalle del cliente</h3>
+        </div>
+
+        <!-- cnotenido -->
+        <div class="p-6">
+            @if (cliente()) {
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs text-gray-500 uppercase font-bold">ID del cliente</label>
+                    <p class="text-lg text-gray-800">{{cliente()?.id}}</p>
+                </div>
+
+                <div>
+                    <label class="text-xs text-gray-500 uppercase font-bold">Nombre cliente</label>
+                    <p class="text-lg text-gray-800">{{cliente()?.nombre}}</p>
+                </div>
+
+                <div>
+                    <label class="text-xs text-gray-500 uppercase font-bold">Numero documento</label>
+                    <p class="text-lg text-gray-800">{{cliente()?.numeroDocumento}}</p>
+                </div>
+            </div>
+            }
+            @else {
+            <div>
+                <p>Caragando datos desde api</p>
+            </div>
+            }
+
+        </div>
+
+        <div class="p-4 bg-gray-50 text-right">
+            <button (click)="onCerrar.emit()" class="bg-gray-800 text-white px-6 py-2 rounded-lg">Cerrar</button>
+        </div>
+
+    </div>
+</div>

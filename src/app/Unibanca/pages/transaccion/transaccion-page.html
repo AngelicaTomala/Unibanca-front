@@ -1,0 +1,143 @@
+<div class="p-8 max-w-5xl mx-auto">
+
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+        <div>
+            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Historial de Transacciones</h2>
+            <p class="text-gray-500 text-sm">Consulta y gestiona los movimientos del cliente en tiempo real.</p>
+        </div>
+        <button (click)="MostrarBuscardor.set(true)"
+            class="flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-2.5 px-5 border border-gray-300 rounded-xl transition-all shadow-sm text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            Buscar otra cuenta
+        </button>
+    </div>
+
+    @if (CuentaActiva()) {
+
+    <div class="space-y-6">
+
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+
+                <div class="flex items-center gap-4">
+
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Titular de la
+                            cuenta</span>
+                        <h3 class="text-xl font-bold text-gray-800 leading-tight">{{NombreCliente()}}</h3>
+                        <p class="text-sm font-mono text-gray-500">CTA: {{CuentaActiva().numeroCuenta}}</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:items-end w-full md:w-auto">
+                    <div class="flex flex-col">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">
+                            Saldo Disponible
+                        </span>
+                        <span class="text-3xl font-black text-gray-900 tracking-tight">
+                            {{CuentaActiva().saldo}}
+                        </span>
+                    </div>
+
+                    <button (click)="mostrarNuevaOperacion.set(true)"
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-5 rounded-xl transition-all shadow-md shadow-emerald-100 text-sm flex items-center gap-2">
+                        <span class="text-lg leading-none">+</span> Nueva Operación
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+                <h3 class="font-bold text-gray-700 text-xs uppercase tracking-wider">Últimos Movimientos</h3>
+                <span class="text-xs text-gray-400 font-medium">{{ listaTransacciones().length }} operaciones
+                    encontradas</span>
+            </div>
+
+            @if (false) {
+            <div class="text-center py-20">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-600 mb-4">
+                </div>
+                <p class="text-gray-500 text-sm font-medium">Consultando core bancario...</p>
+            </div>
+            } @else {
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr
+                            class="text-[11px] font-bold text-gray-400 uppercase tracking-wider border-b border-gray-100 bg-white">
+                            <th class="px-6 py-4">Referencia</th>
+                            <th class="px-6 py-4">Tipo de Operación</th>
+                            <th class="px-6 py-4">Fecha y Hora</th>
+                            <th class="px-6 py-4 text-right">Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        @for (transaccion of listaTransacciones(); track transaccion.id) {
+
+                        <tr class="hover:bg-gray-50/40 transition-colors">
+                            <td class="px-6 py-4 text-xs font-mono text-gray-400">#{{ transaccion.id }}</td>
+                            <td class="px-6 py-4">
+                                <span
+                                    [class]="transaccion.tipoOperacion === 'DEPOSITO' 
+                        ? 'text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full text-[10px] font-bold border border-emerald-100' 
+                        : 'text-rose-700 bg-rose-50 px-3 py-1 rounded-full text-[10px] font-bold border border-rose-100'">
+
+                                    {{ transaccion.tipoOperacion }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-xs text-gray-600">{{ transaccion.fecha }}</td>
+                            <td class="px-6 py-4 text-right">
+                                <span
+                                    [class]="transaccion.tipoOperacion === 'DEPOSITO' ? 'text-emerald-600' : 'text-rose-600'"
+                                    class="text-sm font-bold">
+                                    {{ transaccion.tipoOperacion === 'DEPOSITO' ? '+' : '-' }} {{ transaccion.monto }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        } @empty {
+                        <tr>
+                            <td colspan="4" class="px-6 py-20 text-center">
+                                <p class="text-gray-400 text-sm italic">No hay movimientos registrados en esta cuenta.
+                                </p>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+        </div>
+
+    </div>
+    } @else {
+
+    <div class="border border-dashed border-gray-300 rounded-2xl p-16 text-center text-gray-400 bg-gray-50/50">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-300 mb-3" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        <p class="text-sm font-medium">Por favor, use el botón superior para seleccionar una cuenta activa y visualizar
+            sus movimientos.</p>
+    </div>
+    }
+
+    @if (MostrarBuscardor()) {
+    <app-buscar-cuenta (onCuentaSeleccionada)="manejarCuentaSeleccionada($event)"
+        (onCerrar)="MostrarBuscardor.set(false)" />
+    }
+
+    @if(mostrarNuevaOperacion()){
+    <app-registrar-transaccion [numeroCuenta]="CuentaActiva().numeroCuenta"
+        (onGuardarExitoso)="manejarOperacionGuardada($event)" (onCerrar)="mostrarNuevaOperacion.set(false)" />
+    }
+
+</div>

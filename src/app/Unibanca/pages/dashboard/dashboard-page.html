@@ -1,0 +1,101 @@
+<div class="flex h-screen bg-gray-50 overflow-hidden font-sans">
+
+
+    <aside
+        class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-white transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 transition-transform duration-300 ease-in-out border-r border-slate-800 flex flex-col">
+
+        <div class="h-16 flex items-center px-6 border-b border-slate-800">
+            <div class="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                <span class="text-white font-black text-xs">UB</span>
+            </div>
+            <span class="text-lg font-bold tracking-tight">Uni<span class="text-blue-500">Banca</span></span>
+        </div>
+
+        <nav class="flex-1 px-3 space-y-1 py-6">
+            @for (item of menuItems; track item.label) {
+            <a [routerLink]="item.route" routerLinkActive="bg-blue-600/10 text-blue-400 border-l-4 border-blue-500"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all group font-medium text-sm">
+
+                <span class="material-symbols-rounded text-[22px] transition-colors group-hover:text-blue-400">
+                    {{ item.icon }}
+                </span>
+                {{ item.label }}
+            </a>
+            }
+        </nav>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+        <header
+            class="bg-gray-300 border-b border-gray-200 h-16 flex items-center justify-between px-6 shrink-0 shadow-sm z-30">
+
+            <div class="flex items-center gap-4">
+                <button class="lg:hidden p-2 -ml-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
+
+                </button>
+
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <div class="h-8 w-px bg-gray-200 mx-1"></div>
+
+                <div class="relative">
+                    <button (click)="toggleUserMenu()"
+                        class="p-2 flex items-center gap-3 pl-2 hover:bg-gray-200 rounded-xl transition-colors duration-200 focus:outline-none">
+
+                        <div class="text-right hidden md:block">
+                            <p class="text-xs font-bold text-gray-900 leading-none">{{authService.user()?.fullName}}
+                            </p>
+                            <p class="text-[10px] text-emerald-600 font-medium mt-1">{{authService.user()?.role}}</p>
+                        </div>
+
+                        <div
+                            class="h-9 w-9 bg-slate-800 rounded-xl flex items-center justify-center text-white text-xs font-bold shadow-inner">
+                            JP
+                        </div>
+
+
+                        <span [class.rotate-180]="userMenuOpen()"
+                            class="material-symbols-rounded text-gray-400 text-lg transition-transform duration-200">
+                            expand_more
+                        </span>
+                    </button>
+
+                    @if (userMenuOpen()) {
+
+                    <div class="fixed inset-0 z-40" (click)="toggleUserMenu()"></div>
+
+                    <div
+                        class="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50 transform origin-top-right transition-all">
+
+                        <div class="px-4 py-3 border-b border-gray-100">
+                            <p class="text-xs text-gray-400 font-medium">Sesión iniciada como</p>
+                            <p class="text-sm font-semibold text-gray-800 truncate">{{authService.user()?.fullName}}
+                            </p>
+                            <p class="text-xs text-gray-500 truncate mt-0.5">{{authService.user()?.email}}</p>
+                        </div>
+
+
+
+                        <div class="p-1 border-t border-gray-100 mt-1">
+                            <button (click)="authService.logout()"
+                                class="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium">
+                                <span
+                                    class="material-symbols-rounded text-red-500 text-[20px] group-hover:animate-pulse">logout</span>
+                                Cerrar Sesión
+                            </button>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto bg-gray-50/30 p-4 lg:p-8">
+            <router-outlet></router-outlet>
+
+        </div>
+    </main>
+</div>
